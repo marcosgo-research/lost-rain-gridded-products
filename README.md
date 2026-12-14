@@ -4,12 +4,12 @@
 
 Draft paper: [`paper/paper.pdf`](paper/paper.pdf). Plan with dated amendments (Spanish): [`docs/plan_investigacion.md`](docs/plan_investigacion.md).
 
-CHIRPS and GPCC show no detectable average drying at GSOD stations that lose rain days. CPC Unified has severe drops
+CHIRPS and GPCC show no detectable average drying at GSOD stations that lose rain days (CHIRPS uses about half of them). CPC Unified has severe drops
 more often at those stations. The test that they begin with the loss is borderline (6.6 points, 95 % interval 0.1 to
 13.7), so that link is not claimed.
 
-## Rebuild the results (no download, a few minutes)
-Requires [uv](https://docs.astral.sh/uv/). From the repository root, in this order:
+## Rebuild the results (no download, about 10 minutes)
+Requires [uv](https://docs.astral.sh/uv/) and, for the PDF, [tectonic](https://tectonic-typesetting.github.io/). From the repository root, in this order:
 
 ```bash
 uv sync --locked
@@ -23,6 +23,7 @@ uv run --locked python src/analyze_decisive.py        # severe drops before and 
 uv run --locked python src/analyze_within_country.py
 uv run --locked python src/analyze_stratum_rule.py
 uv run --locked python src/paper_numbers.py           # numbers quoted in the text
+uv run --locked python src/paper_checks.py            # checks added after the second review
 uv run --locked python paper/figs/make_figures.py
 cd paper && tectonic paper.tex
 ```
@@ -39,7 +40,11 @@ stopped answering once during a run with 5.
 | `pilot/` | Feasibility check made before the plan |
 
 ## Licences and data sources
-Intended licences, to be added as files on publication: MIT for the code, CC BY 4.0 for text, figures and result tables.
+Code: MIT ([`LICENSE-CODE`](LICENSE-CODE)). Text, figures and result tables: CC BY 4.0 ([`LICENSE-TEXT`](LICENSE-TEXT)), except
+`data/processed/gauge_pairs.csv`, `results/grid/gauge_pairs_products.csv` and `results/grid/severe_vs_gauge.csv`: they hold
+values derived from ECA&D, for non-commercial research and education only. Terms per file: [`FUENTES.md`](data/processed/FUENTES.md).
+`paper/figs/orx_figstyle.py` comes from [OpenResearch](https://github.com/alphaXiv/OpenResearch) (MIT, © alphaXiv).
 Sources: CHIRPS and CHIRP (Climate Hazards Center, UC Santa Barbara), CPC Unified (NOAA PSL), GPCC Monitoring Product
-v2022 (Deutscher Wetterdienst), ERA5 (public NSF NCAR copy). Contains modified Copernicus Climate Change Service
+v2022 (Deutscher Wetterdienst), ERA5 (public NSF NCAR copy), and gauges from ECA&D (Klein Tank et al., 2002, doi:10.1002/joc.773), Environment and
+Climate Change Canada, Dirección Meteorológica de Chile, SMN Mexico and GHCN-Daily. Contains modified Copernicus Climate Change Service
 information (2026); neither the European Commission nor ECMWF is responsible for any use of it.

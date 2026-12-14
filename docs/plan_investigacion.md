@@ -172,3 +172,11 @@ sigue siendo el comprometido (base 2016-2018, sin mínimo), y la sensibilidad a 
 Placebo de GPCC -1.2 % [-3.5, +1.1]. En las estaciones que se recuperan, el exceso de caídas graves pasa de 12.7 puntos
 [4.4, 21.2] en 2019 a 1.6 [-3.0, 6.3]. Documentación de CPC leída: filtra ceros del GTS con su propio índice (Chen y Xie,
 2008), dato que faltaba en el borrador.
+
+## Adenda 8 (2026-12-14, tras la segunda revisión del texto final)
+- **Descripción corregida.** "La mayoría de las afectadas sigue en CHIRPS" era falso: CHIRPS v3 nunca usó 137 de las 290
+  estaciones-año afectadas. Usaba 149 en 2019 y conservó 132. Donde la estación sigue, el cambio es -1.8 % [-4.7, +1.4].
+- La prueba del GTS deja de presentarse como apoyo: 7/22 frente a 14/90 da p = 0.12 (Fisher), y en las limpias un GTS bajo
+  suele ser un año seco real (CHIRP y ERA5 bajan 26 % en mediana).
+- Se informan los subgrupos previstos que faltaban: CPC fuera de EE.UU. -7.1 % [-13.1, -1.0]; sin relación clara con la dosis.
+- Límite inferior de la prueba decisiva con otras 40 semillas: entre 0.03 y 0.17 puntos (`results/paper_checks.json`).

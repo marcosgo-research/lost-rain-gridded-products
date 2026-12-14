@@ -1,0 +1,9 @@
+Copyright (c) 2026 Marcos Elías Gómez Osorio
+
+The text, figures and result tables in this repository (everything except source code and third-party data) are
+licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Third-party data in data/processed/ keep the terms of their providers, listed in data/processed/FUENTES.md. Values
+derived from ECA&D series are for non-commercial research and education only. They are in data/processed/gauge_pairs.csv,
+results/grid/gauge_pairs_products.csv and results/grid/severe_vs_gauge.csv, which are excluded from CC BY 4.0.

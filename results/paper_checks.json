@@ -1,0 +1,88 @@
+{
+ "blend_v2": {
+  "never": 129,
+  "stays": 107,
+  "leaves": 6,
+  "enters": 4,
+  "total": 246,
+  "in_blend_affected_year": 111
+ },
+ "blend_v3": {
+  "never": 137,
+  "stays": 132,
+  "leaves": 17,
+  "enters": 4,
+  "total": 290,
+  "in_blend_affected_year": 136
+ },
+ "gts_affected": {
+  "lost": [
+   7,
+   22
+  ],
+  "kept": [
+   14,
+   90
+  ],
+  "fisher_p": 0.1234
+ },
+ "gts_clean": {
+  "lost": [
+   40,
+   176
+  ],
+  "kept": [
+   126,
+   3247
+  ],
+  "fisher_p": 0.0
+ },
+ "gts_clean_lost_reference_change_pct": {
+  "chirp": -25.9,
+  "era5": -26.2
+ },
+ "cpc_vs_gauge_below_20pct": {
+  "no": [
+   9,
+   95
+  ],
+  "yes": [
+   10,
+   34
+  ]
+ },
+ "net_drop_lower_limit_40_seeds": {
+  "mean": 0.091,
+  "sd": 0.031,
+  "min": 0.032,
+  "max": 0.165,
+  "below_zero": 0
+ },
+ "recovery_median_pct": {
+  "n": 117,
+  "chirp": 6.7,
+  "era5": 3.1
+ },
+ "mask_country_codes_2020_2022": [
+  "AR",
+  "AS",
+  "AU",
+  "BR",
+  "CA",
+  "CH",
+  "CI",
+  "CO",
+  "FI",
+  "FR",
+  "GR",
+  "IT",
+  "LG",
+  "LH",
+  "MX",
+  "NO",
+  "RS",
+  "SP",
+  "SW",
+  "SZ"
+ ]
+}

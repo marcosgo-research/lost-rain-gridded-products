@@ -19,7 +19,7 @@ que la mediana apenas cambia. No se afirma causalidad sobre el inicio de la pér
 ## 4. Estructura
 Introducción; datos; método (con reglas fijadas y cambios); resultados (qué ingiere CHIRPS, efecto medio, caídas graves,
 ¿empiezan con la pérdida?, pluviómetros, categorías de sequía); discusión (por qué difieren, qué hacer, límites);
-disponibilidad. Dos figuras y dos tablas.
+disponibilidad. Tres figuras y tres tablas.
 
 ## 5. Calidad
 Toda cifra sale de `results/`. Toda referencia leída al menos en la parte que se cita. Sin guiones largos. Último paso:

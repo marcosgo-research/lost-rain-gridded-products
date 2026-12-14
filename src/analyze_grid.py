@@ -67,9 +67,9 @@ def did(delta, i, cand, d):
     return (delta[i] - delta[c].mean(), len(c)) if len(c) else (np.nan, 0)
 
 
-def draws(u, n=100_000, chunk=5_000):
+def draws(u, n=100_000, chunk=5_000, seed=0):
     """Counts of each of u blocks in n bootstrap resamples, in chunks; the same seed for every estimate."""
-    r = np.random.default_rng(0)
+    r = np.random.default_rng(seed)
     for _ in range(n // chunk):
         k = r.integers(0, u, (chunk, u)) + u * np.arange(chunk)[:, None]
         yield np.bincount(k.ravel(), minlength=u * chunk).reshape(chunk, u).astype('f8')

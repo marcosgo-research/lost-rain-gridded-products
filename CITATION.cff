@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Do rain days lost at weather stations dry out gridded precipitation? A test on CHIRPS, GPCC and CPC Unified"
+type: software
+authors:
+  - family-names: "Gómez Osorio"
+    given-names: "Marcos Elías"
+    affiliation: "Independent researcher"
+    orcid: "https://orcid.org/0009-0004-7032-290X"
+version: v1.0
+date-released: 2026-12-14
+license: MIT
+repository-code: https://github.com/marcosgo-research/lost-rain-gridded-products
+keywords:
+  - "precipitation"
+  - "gridded precipitation"
+  - "CHIRPS"
+  - "CPC Unified"
+  - "GPCC"
+  - "GSOD"
+  - "rain gauges"
+  - "false zeros"
+  - "drought monitoring"
+  - "data quality"
