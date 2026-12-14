@@ -89,13 +89,14 @@ def main():
         p['version'] = p['product'].map({'CHIRPS v2': 'v2', 'CHIRPS v3': 'v3'})
         p = p.merge(status[['version', 'station', 'year', 'status']], on=['version', 'station', 'year'])
         out = []
-        for (v, r, s), h in p.groupby(['version', 'ring', 'status']):
+        both = pd.concat([p.assign(sample='both'), p.assign(sample=p.year.astype(str))])
+        for (v, r, s, yy), h in both.groupby(['version', 'ring', 'status', 'sample']):
             for w in ('effect', 'placebo'):
                 m, lo, hi, n = boot(h[w].values, h.block.values)
-                out.append(dict(version=v, ring=r, status=s, what=w, n=n, mean_log=m, lo=lo, hi=hi))
+                out.append(dict(version=v, ring=r, status=s, year=yy, what=w, n=n, mean_log=m, lo=lo, hi=hi))
         out = pd.DataFrame(out)
         out.to_csv(os.path.join(R, 'effects_by_status.csv'), index=False, float_format='%.4g')
-        print(out[out.ring.isin(['cell', '0-10'])].round(3).to_string())
+        print(out[(out.ring == 'cell') & (out.n >= 5)].round(3).to_string())
 
 
 if __name__ == '__main__':

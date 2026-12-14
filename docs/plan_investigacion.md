@@ -50,3 +50,21 @@ Escrito antes de extraer ninguna rejilla, salvo el piloto de `pilot/` (tres esta
 - La máscara tiene barrido completo solo en 2019, 2023 y 2024.
 - El cruce con CHIRPS es por coordenadas: puede tomar una estación vecina.
 - CHIRP no es la verdad; sirve como referencia que no usa estas estaciones mes a mes.
+
+## Adenda 1 (2026-12-14, antes de calcular ningún efecto de 2024)
+**Visto hasta aquí:** solo 2023. Efecto medio en la celda: CHIRPS v3 -2.7 % [-5.5, +0.3], v2 -1.5 % [-4.2, +1.1], CPC
+-6.6 % [-14.0, +0.6], GPCC +0.2 % [-4.2, +4.6]. Todos los intervalos incluyen cero: según la regla fijada, con 2023 no
+hay efecto medio. La separación prevista en la prueba 2 da, para estaciones que siguen en la mezcla, log -0.061
+[-0.107, -0.009] en v3 (n = 51) y -0.054 [-0.099, -0.011] en v2 (n = 35), y cerca de cero para las que CHIRPS no usa.
+
+**Predicción para 2024, que actúa como prueba independiente:**
+- P1. En las estaciones que siguen en la mezcla, el efecto en v3 es negativo y su intervalo del 95 % excluye cero.
+- P2. En las estaciones que CHIRPS nunca usa, el intervalo incluye cero.
+- P3. El placebo 2016-2018 a 2019 incluye cero en ambos grupos.
+
+**Riesgo conocido de antemano:** en 2024 la fuente GTS de CHIRPS conserva la lluvia en la estación afectada mediana
+(razón 1.02 frente a 2019; en 2023 era 0.81), así que el efecto puede ser menor. Si P1 falla, se informa como
+no replicado y el hallazgo de 2023 se presenta como exploratorio. El resultado principal sigue siendo el efecto medio
+de todas las tratadas en 2023 y 2024.
+
+**Exploratorio (no previsto):** la fracción de celdas con caída mayor del 20 % frente a sus controles.
