@@ -114,3 +114,28 @@ CHIRP/ERA5 incluye cero. Los pluviómetros no deciden la media (34 casos), pero 
   ERA5 por separado, y se cuenta cuántas cambian de categoría en cada sentido. Las mismas cuentas en las limpias dan el
   ruido del método.
 - Límite: la serie de CPC cambia de red de estaciones (versión retrospectiva hasta 2005, tiempo real desde 2006).
+
+## Adenda 5 (2026-12-14, tras la auditoría independiente; escrita antes de calcular el placebo con dos referencias)
+**Correcciones a lo escrito arriba**
+- "Registrados como cero" es inexacto para el conjunto: la máscara marca días sin valor húmedo en GSOD, cero **o**
+  faltante. De las 275 afectadas en CPC, en 141 dominan los ceros y en 134 los faltantes. Se dirá "perdidos".
+- La adenda 3 dice "fijado antes de calcularlo". Es cierto para la comparación con las limpias, pero la fracción de
+  las afectadas (0.145) ya se había visto al escribirla. Sus resultados se tratan como exploratorios.
+- 2023 y 2024 comparten la base de 2019 y 48 estaciones: no son réplicas independientes.
+- "Tres veces más frecuente" compara con limpias de todo el mundo. Dentro del mismo país y año la diferencia baja de
+  9.9 a 7.3 puntos [1.8, 13.5], cerca del doble. Esta pasa a ser la cifra principal.
+- El efecto medio de CPC no pasa la corrección por cuatro productos (intervalo al 98.75 %: [-0.123, +0.004]) y depende
+  de pocos casos (mediana -1.3 %). No se escribirá "CPC es 5.5 % más seco".
+- Los pluviómetros confirman 5 de los 8 casos graves que cubren y desmienten 3 (Barcelona, Worthington y Malmen, 2023).
+- Barrera pendiente: con una sola referencia (CHIRP), las celdas afectadas ya eran más ruidosas **antes** de la pérdida.
+
+**Prueba decisiva (regla fijada ahora).** Base común 2016-2018, dos referencias (CHIRP v3 y ERA5), comparación dentro
+del mismo país y año. Caída grave nueva: más del 20 % bajo los controles en ambas **y** caída propia de CPC frente a
+ambas.
+- Exceso del año afectado: afectadas menos limpias en 2023 o 2024. Exceso placebo: lo mismo en 2019, cuando todas
+  estaban limpias.
+- **Si exceso menos placebo excluye cero,** se afirma que las caídas aparecen con la pérdida.
+- **Si lo incluye,** se dice que CPC falla más donde GSOD falla, sin atribuirlo al inicio de la pérdida.
+- Prueba inversa: las afectadas en 2019 y limpias después deben **subir** frente a controles del mismo país. La
+  auditoría ya la calculó con otro código (log +0.151 [+0.064, +0.245]), así que aquí es solo una réplica.
+- Todo se separa en ceros y faltantes (`lost_mostly`).
