@@ -149,3 +149,10 @@ ambas.
 - Prueba inversa (n = 117): CPC sube al recuperarse la estación, log +0.140 [0.056, 0.231] frente a CHIRP y +0.130 [0.045,
   0.229] frente a ERA5. Apoya la atribución, pero ya se conocía y no estaba en el plan inicial.
 - CHIRPS: exceso de caídas graves -0.2 puntos [-2.6, 1.8] en v3 y +1.0 [-1.5, 3.3] en v2. Es la cota del artículo.
+
+## Adenda 6 (2026-12-14, corrección de la adenda 5)
+La cifra "7.3 puntos [1.8, 13.5]" de la auditoría exige 3 o más estaciones limpias por país y año. El código comprometido
+no exige mínimo y da 4.9 [-1.4, 12.9] con la misma base de 2019: incluye cero. La diferencia viene sobre todo de Chile
+2024, cuyas dos únicas limpias también caen en CPC. **No se usará 7.3 como cifra principal.** El análisis principal
+sigue siendo el comprometido (base 2016-2018, sin mínimo), y la sensibilidad a esa regla se publica completa en
+`results/decisive/stratum_rule.csv`. El veredicto de la prueba decisiva no cambia con lo que salga de ella.

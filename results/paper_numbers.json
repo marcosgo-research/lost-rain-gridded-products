@@ -1,0 +1,243 @@
+{
+ "clean2019_affected2023": 149,
+ "clean2019_affected2024": 206,
+ "treated_stations_below60": 240,
+ "treated_station_years_below60": 290,
+ "treated_both_years_below60": 50,
+ "clean_stations_below60": {
+  "2023": 3747,
+  "2024": 3820
+ },
+ "mean_CHIRPS v2": {
+  "ci95": [
+   -0.0169,
+   -0.0378,
+   0.0047,
+   241
+  ],
+  "ci9875": [
+   -0.0169,
+   -0.043,
+   0.0117,
+   241
+  ],
+  "placebo": [
+   0.003,
+   -0.0145,
+   0.0209,
+   238
+  ],
+  "median": -0.0218,
+  "share_negative": 0.585,
+  "without_10_lowest": -0.0035
+ },
+ "mean_CHIRPS v3": {
+  "ci95": [
+   -0.0128,
+   -0.0327,
+   0.0076,
+   282
+  ],
+  "ci9875": [
+   -0.0128,
+   -0.0381,
+   0.0131,
+   282
+  ],
+  "placebo": [
+   0.0036,
+   -0.0136,
+   0.0206,
+   282
+  ],
+  "median": -0.0065,
+  "share_negative": 0.535,
+  "without_10_lowest": 0.0001
+ },
+ "mean_CPC Unified": {
+  "ci95": [
+   -0.0569,
+   -0.1083,
+   -0.0075,
+   275
+  ],
+  "ci9875": [
+   -0.0569,
+   -0.1237,
+   0.0051,
+   275
+  ],
+  "placebo": [
+   -0.0012,
+   -0.032,
+   0.0294,
+   276
+  ],
+  "median": -0.0134,
+  "share_negative": 0.52,
+  "without_10_lowest": -0.014
+ },
+ "mean_GPCC Monitoring": {
+  "ci95": [
+   0.0102,
+   -0.0232,
+   0.042,
+   287
+  ],
+  "ci9875": [
+   0.0102,
+   -0.033,
+   0.0494,
+   287
+  ],
+  "placebo": null,
+  "median": 0.0143,
+  "share_negative": 0.47,
+  "without_10_lowest": 0.0286
+ },
+ "era5_CHIRP v3 (control)": {
+  "all_latitudes": [
+   -0.0131,
+   -0.0452,
+   0.0183,
+   287
+  ]
+ },
+ "era5_CHIRPS v2": {
+  "all_latitudes": [
+   -0.019,
+   -0.053,
+   0.013,
+   241
+  ],
+  "same_station_years": [
+   -0.019,
+   -0.0524,
+   0.013,
+   241
+  ],
+  "same_9875": [
+   -0.019,
+   -0.0623,
+   0.0219,
+   241
+  ]
+ },
+ "era5_CHIRPS v3": {
+  "all_latitudes": [
+   -0.0276,
+   -0.0589,
+   0.0015,
+   282
+  ],
+  "same_station_years": [
+   -0.0276,
+   -0.0589,
+   0.0019,
+   282
+  ],
+  "same_9875": [
+   -0.0276,
+   -0.0696,
+   0.0099,
+   282
+  ]
+ },
+ "era5_CPC Unified": {
+  "all_latitudes": [
+   -0.0181,
+   -0.0872,
+   0.0565,
+   339
+  ],
+  "same_station_years": [
+   -0.077,
+   -0.1236,
+   -0.031,
+   275
+  ],
+  "same_9875": [
+   -0.077,
+   -0.1361,
+   -0.0198,
+   275
+  ]
+ },
+ "era5_GPCC Monitoring": {
+  "all_latitudes": [
+   -0.0045,
+   -0.0343,
+   0.0249,
+   352
+  ],
+  "same_station_years": [
+   -0.0036,
+   -0.0378,
+   0.0291,
+   287
+  ],
+  "same_9875": [
+   -0.0036,
+   -0.0453,
+   0.0376,
+   287
+  ]
+ },
+ "severe_with_gauge": {
+  "false drop": 5,
+  "real or unconfirmed": 3
+ },
+ "severe_affected": {
+  "station_years": 40,
+  "stations": 36,
+  "countries": {
+   "CA": 7,
+   "IT": 5,
+   "US": 5,
+   "SW": 3,
+   "CH": 3,
+   "CO": 3,
+   "AU": 3,
+   "GR": 2,
+   "CI": 2,
+   "BR": 2,
+   "SP": 1,
+   "MJ": 1,
+   "IR": 1,
+   "FR": 1,
+   "KE": 1
+  }
+ },
+ "blend_v2": {
+  "affected": {
+   "used_2019": 113,
+   "still_used": 107,
+   "share": 0.9469,
+   "months_2019": 11.35,
+   "months_year": 10.15
+  },
+  "clean": {
+   "used_2019": 3710,
+   "still_used": 3686,
+   "share": 0.9935,
+   "months_2019": 11.24,
+   "months_year": 11.32
+  }
+ },
+ "blend_v3": {
+  "affected": {
+   "used_2019": 149,
+   "still_used": 132,
+   "share": 0.8859,
+   "months_2019": 11.5,
+   "months_year": 9.93
+  },
+  "clean": {
+   "used_2019": 4562,
+   "still_used": 4486,
+   "share": 0.9833,
+   "months_2019": 11.55,
+   "months_year": 11.37
+  }
+ }
+}
