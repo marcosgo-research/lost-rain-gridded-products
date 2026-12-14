@@ -99,3 +99,9 @@ CHIRP/ERA5 incluye cero. Los pluviómetros no deciden la media (34 casos), pero 
   (+25 % en ambas) sirve de control de ruido.
 - T2. Mecanismo: CPC se alimenta del GTS. Las caídas graves se concentran en las afectadas cuya fuente GTS (la que publica
   CHIRPS v3) perdió la lluvia (total anual < 60 % del de 2019, 10 meses o más en ambos años).
+
+**Resultado de la adenda 3.**
+- T1 se cumple en CPC: caída grave en 14.5 % de las afectadas (40 de 275) frente a 4.6 % de las limpias; diferencia 9.9
+  puntos [4.9, 15.5], y se repite en 2023 y en 2024. Al alza no hay diferencia (1.4 puntos [-1.5, +4.5]).
+- T2 es solo parcial: 7 de 22 (32 %) si el GTS perdió la lluvia y 14 de 90 (16 %) si no, con muy pocos casos. En las
+  limpias según GSOD la relación es clara (40 de 176, 23 %, frente a 126 de 3,247, 4 %).

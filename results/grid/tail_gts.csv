@@ -1,0 +1,7 @@
+affected,gts,n,drops,share,rise,mean_vs_chirp,mean_vs_era5
+0,GTS kept rain,3247,126,0.039,0.058,0.01,0.012
+0,GTS lost rain,176,40,0.227,0.0,-0.17,-0.156
+0,no GTS series,2962,129,0.044,0.041,-0.007,-0.01
+1,GTS kept rain,90,14,0.156,0.089,-0.016,-0.044
+1,GTS lost rain,22,7,0.318,0.091,-0.346,-0.273
+1,no GTS series,163,19,0.117,0.043,-0.041,-0.063
