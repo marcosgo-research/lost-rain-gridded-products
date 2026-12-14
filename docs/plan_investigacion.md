@@ -87,3 +87,15 @@ regla. Son cuatro productos y la regla no preveía corrección por comparaciones
 
 **Consecuencia, según la regla fijada:** CHIRPS se informa como cota y el foco pasa a CPC Unified.
 GPCC no tiene placebo con los datos descargados (su serie Monitoring v2022 empieza en 2019).
+
+## Adenda 3 (2026-12-14, análisis exploratorio, fijado antes de calcularlo)
+**Visto:** en el dominio del plan (< 60°) CPC cae frente a ERA5 en las mismas 275 estaciones-año (log -0.077 [-0.123,
+-0.034]). Con las estaciones al norte de 60° la media pasa a -0.018 [-0.088, +0.053]; se informan ambas. El control
+CHIRP/ERA5 incluye cero. Los pluviómetros no deciden la media (34 casos), pero muestran casos extremos.
+
+**Definición fija de "caída grave":** más del 20 % por debajo de sus controles frente a CHIRP v3 **y** frente a ERA5.
+- T1. La fracción de caídas graves en CPC es mayor en las afectadas que en estaciones limpias tratadas como si
+  fueran afectadas (mismo estimador), con intervalo de la diferencia que excluye cero. La misma fracción al alza
+  (+25 % en ambas) sirve de control de ruido.
+- T2. Mecanismo: CPC se alimenta del GTS. Las caídas graves se concentran en las afectadas cuya fuente GTS (la que publica
+  CHIRPS v3) perdió la lluvia (total anual < 60 % del de 2019, 10 meses o más en ambos años).
