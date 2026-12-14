@@ -6,23 +6,16 @@ import os
 import numpy as np
 import pandas as pd
 
-from analyze_grid import P, ROOT, flag, matches, st
+from analyze_grid import P, ROOT, boot, flag, matches, st
 
 G = os.path.join(ROOT, 'results', 'grid')
 S = {'station': str}
-rng = np.random.default_rng(0)
 out = {}
 
 
-def ci(v, block, level=95, n=20000):
-    ok = np.isfinite(v)
-    v, block = np.asarray(v)[ok], np.asarray(block)[ok]
-    b = np.unique(block, return_inverse=True)[1]
-    s, c = np.bincount(b, v), np.bincount(b)
-    k = rng.integers(0, len(s), (n, len(s)))
-    m = s[k].sum(1) / c[k].sum(1)
-    a = (100 - level) / 2
-    return [round(float(x), 4) for x in (v.mean(), *np.percentile(m, [a, 100 - a]))] + [len(v)]
+def ci(v, block, level=95):
+    m, lo, hi, n = boot(np.asarray(v, float), np.asarray(block), level)
+    return [round(float(x), 5) for x in (m, lo, hi)] + [n]
 
 
 # sample
@@ -86,5 +79,18 @@ for v, lim in (('v2', 50), ('v3', 60)):
         r['affected' if lab == 'yes' else 'clean'] = dict(used_2019=n, still_used=a, share=round(a / n, 4),
                                                           months_2019=round(mo[0], 2), months_year=round(mo[1], 2))
     out['blend_' + v] = r
+# distance to the nearest control, affected against clean stations
+from analyze_tail import cases  # noqa: E402
+D = {0: [], 1: []}
+for y in (2023, 2024):
+    for i, a, _, d in cases(y):
+        if below[i] and len(d):
+            D[a].append(d[0])
+out['nearest_control_km'] = dict(affected=round(float(np.median(D[1]))), clean=round(float(np.median(D[0]))))
+# the decisive difference: share of resamples at or below zero is in the interval; basic interval for comparison
+t = pd.read_csv(os.path.join(ROOT, 'results', 'decisive', 'tests.csv'))
+r = t[(t['product'] == 'CPC Unified') & (t['sample'] == 'all') & (t.measure == 'net_drop')].iloc[0]
+out['net_drop_points'] = dict(estimate=round(100 * r.estimate, 2), percentile=[round(100 * r.lo, 2), round(100 * r.hi, 2)],
+                              basic=[round(100 * (2 * r.estimate - r.hi), 2), round(100 * (2 * r.estimate - r.lo), 2)])
 json.dump(out, open(os.path.join(ROOT, 'results', 'paper_numbers.json'), 'w'), indent=1)
 print(json.dumps(out, indent=1))

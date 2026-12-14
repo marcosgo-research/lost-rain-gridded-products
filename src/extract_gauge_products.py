@@ -1,5 +1,5 @@
 """Sample CPC Unified (0.5 deg daily -> monthly, 2016-2024) and GPCC Monitoring v2022 (1 deg monthly,
-2019-2024, with its gauge count) at the cell of every tested mask station.
+2016-2024, with its gauge count) at the cell of every tested mask station.
 Writes data/processed/gauge_products.npz: cpc[station, month], cpc_days, gpcc, gpcc_n and month labels."""
 import gzip
 import os
@@ -51,7 +51,7 @@ for y in range(2016, 2025):
 
 G = 'https://opendata.dwd.de/climate_environment/GPCC/monitoring_v2022/{y}/monitoring_v2022_10_{y}_{m:02d}.nc.gz'
 shown = False
-for y in range(2019, 2025):
+for y in range(2016, 2025):
     for m in range(1, 13):
         b = gzip.decompress(b) if (b := fetch(G.format(y=y, m=m)))[:2] == b'\x1f\x8b' else b
         with netCDF4.Dataset('mem', memory=b) as n:

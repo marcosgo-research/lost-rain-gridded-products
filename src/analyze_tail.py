@@ -7,9 +7,8 @@ import numpy as np
 import pandas as pd
 
 from analyze_era5 import era5
-from analyze_grid import KCLEAN, OFF, P, R, YEARS, annual, did, dist, flag, gauge_annual, st
+from analyze_grid import KCLEAN, OFF, P, R, YEARS, annual, did, dist, draws, flag, gauge_annual, st
 
-rng = np.random.default_rng(0)
 Y = {y: k for k, y in enumerate(YEARS)}
 DN, UP = np.log(.8), np.log(1.25)
 
@@ -34,8 +33,7 @@ def diff(t, col):
     f = lambda k: np.bincount(b, k, minlength=len(u))
     a = t.affected.values
     n1, s1, n0, s0 = f(a), f(a * t[col]), f(1 - a), f((1 - a) * t[col])
-    k = rng.integers(0, len(u), (4000, len(u)))
-    d = s1[k].sum(1) / n1[k].sum(1) - s0[k].sum(1) / n0[k].sum(1)
+    d = np.concatenate([(w @ s1) / (w @ n1) - (w @ s0) / (w @ n0) for w in draws(len(u))])
     return s1.sum() / n1.sum(), s0.sum() / n0.sum(), *np.percentile(d, [2.5, 97.5])
 
 

@@ -8,10 +8,9 @@ import numpy as np
 import pandas as pd
 
 from analyze_era5 import era5
-from analyze_grid import KCLEAN, OFF, P, ROOT, YEARS, annual, did, dist, flag, gauge_annual, st
+from analyze_grid import KCLEAN, OFF, P, ROOT, YEARS, annual, did, dist, draws, flag, gauge_annual, st
 
 R = os.path.join(ROOT, 'results', 'decisive')
-rng = np.random.default_rng(0)
 Y = {y: k for k, y in enumerate(YEARS)}
 DN, UP = np.log(.8), np.log(1.25)
 BLOCK = (np.floor(st.lat / 5) * 1000 + np.floor(st.lon / 5)).astype(int).values
@@ -20,9 +19,10 @@ MOSTLY = mask.set_index(['station', 'year']).lost_mostly.to_dict()
 F = {y: flag[y].values for y in (2019, 2023, 2024)}
 
 
-def strat(t, cols, B=2000):
+def strat(t, cols):
     """Mean over affected rows of (own value - clean mean of the same country and year), for each column;
-    blocks of 5 degrees are resampled jointly for affected and clean stations."""
+    blocks of 5 degrees are resampled jointly for affected and clean stations. A country-year left without
+    clean or without affected rows in a resample leaves that resample."""
     t = t.reset_index(drop=True)
     s = pd.factorize(t.cc + t.year.astype(str))[0]
     a = t.affected.values == 1
@@ -30,19 +30,21 @@ def strat(t, cols, B=2000):
     t, a = t[keep], a[keep]
     s = np.unique(s[keep], return_inverse=True)[1]
     b, u = pd.factorize(t.block)
-    V = t[cols].values.astype(float)
+    S, U = s.max() + 1, len(u)
+
+    def cross(x):
+        return np.bincount(b * S + s, x, minlength=U * S).reshape(U, S).astype('f8')
+    N0, N1 = cross(~a), cross(a)
+    V = [(cross(~a * t[c].values.astype(float)), cross(a * t[c].values.astype(float))) for c in cols]
 
     def est(w):
-        n0, n1 = np.bincount(s, w * ~a), np.bincount(s, w * a)
+        n0, n1 = w @ N0, w @ N1
         g = (n0 > 0) & (n1 > 0)
-        o = []
-        for k in range(V.shape[1]):
-            c0, c1 = np.bincount(s, w * ~a * V[:, k]), np.bincount(s, w * a * V[:, k])
-            o.append((c1[g] - n1[g] * c0[g] / n0[g]).sum() / n1[g].sum())
-        return o
-    d = np.array([est(np.bincount(rng.integers(0, len(u), len(u)), minlength=len(u))[b].astype(float))
-                  for _ in range(B)])
-    return int(a.sum()), est(np.ones(len(a))), np.percentile(d, [2.5, 97.5], axis=0)
+        f = np.where(g, n1 / np.where(g, n0, 1), 0)
+        d = (n1 * g).sum(1)
+        return np.stack([((w @ c1) * g - f * (w @ c0)).sum(1) / d for c0, c1 in V], 1)
+    d = np.concatenate([est(w) for w in draws(U)])
+    return int(a.sum()), est(np.ones((1, U)))[0].tolist(), np.percentile(d, [2.5, 97.5], axis=0)
 
 
 def pairs(prod, ref, treat, clean_of):
@@ -91,7 +93,7 @@ def main():
     ref['era5'] = e
     res, rec = [], []
     for name, a in {'CPC Unified': gauge_annual('cpc'), 'CHIRPS v3': annual('chirps3'),
-                    'CHIRPS v2': annual('chirps2')}.items():
+                    'CHIRPS v2': annual('chirps2'), 'GPCC Monitoring': gauge_annual('gpcc')}.items():
         a = a[:, :, 0]
         clean = lambda y: (F[2019] == 'no') & (F[y] == 'no')
         t = tails(pairs(a, ref, lambda y: (F[2019] == 'no') & (F[y] == 'yes'), clean).dropna().copy(), ref)
@@ -119,9 +121,12 @@ def main():
             v['rec_' + r] = v['yr_' + r] - v['pl_' + r]
         k = v[['rec_chirp', 'rec_era5']]
         v['rec_rise'], v['rec_drop'] = (k > UP).all(axis=1).astype(int), (k < DN).all(axis=1).astype(int)
-        cols = ['rec_chirp', 'rec_era5', 'rec_rise', 'rec_drop']
+        v = tails(v, ref)                                      # pl_*: 2019, still affected; yr_*: later year, clean
+        cols = ['rec_chirp', 'rec_era5', 'rec_rise', 'rec_drop', 'pl_drop', 'yr_drop']
         n, m, (lo, hi) = strat(v, cols)
-        rec += [dict(product=name, measure=c, n=n, estimate=x, lo=l, hi=u) for c, x, l, u in zip(cols, m, lo, hi)]
+        w = v[v.affected == 1]
+        rec += [dict(product=name, measure=c, n=n, estimate=x, lo=l, hi=u, n_all=len(w), stations=w.station.nunique(),
+                     median_affected=w[c].median()) for c, x, l, u in zip(cols, m, lo, hi)]
     res, rec = pd.DataFrame(res), pd.DataFrame(rec)
     res.to_csv(os.path.join(R, 'tests.csv'), index=False, float_format='%.5g')
     rec.to_csv(os.path.join(R, 'recovery.csv'), index=False, float_format='%.5g')

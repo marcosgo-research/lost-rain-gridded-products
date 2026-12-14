@@ -14,7 +14,6 @@ OFF = 10.0      # mm added to annual totals before the log
 KMAX, NCTRL, KCLEAN = 1000, 5, 100
 RINGS = ['cell', '0-10', '10-25', '25-50', '50-100', '100-150']
 YEARS = range(2016, 2025)
-rng = np.random.default_rng(0)
 
 st = pd.read_csv(os.path.join(P, 'stations.csv'), dtype={'station': str}, keep_default_na=False)
 st[['lat', 'lon']] = st[['lat', 'lon']].astype(float)
@@ -68,17 +67,25 @@ def did(delta, i, cand, d):
     return (delta[i] - delta[c].mean(), len(c)) if len(c) else (np.nan, 0)
 
 
-def boot(v, block, n=2000):
-    """mean with a 95 % interval from resampling 5-degree blocks."""
+def draws(u, n=100_000, chunk=5_000):
+    """Counts of each of u blocks in n bootstrap resamples, in chunks; the same seed for every estimate."""
+    r = np.random.default_rng(0)
+    for _ in range(n // chunk):
+        k = r.integers(0, u, (chunk, u)) + u * np.arange(chunk)[:, None]
+        yield np.bincount(k.ravel(), minlength=u * chunk).reshape(chunk, u).astype('f8')
+
+
+def boot(v, block, level=95):
+    """mean with its interval from resampling 5-degree blocks."""
     ok = np.isfinite(v)
     v, block = v[ok], block[ok]
     if len(v) < 5:
         return np.nan, np.nan, np.nan, len(v)
     _, b = np.unique(block, return_inverse=True)
     s, c = np.bincount(b, v), np.bincount(b)
-    k = rng.integers(0, len(s), (n, len(s)))
-    m = s[k].sum(1) / c[k].sum(1)
-    return v.mean(), *np.percentile(m, [2.5, 97.5]), len(v)
+    m = np.concatenate([(w @ s) / (w @ c) for w in draws(len(s))])
+    q = (100 - level) / 2
+    return v.mean(), *np.percentile(m, [q, 100 - q]), len(v)
 
 
 def main():

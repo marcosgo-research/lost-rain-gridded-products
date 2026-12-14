@@ -156,3 +156,14 @@ no exige mínimo y da 4.9 [-1.4, 12.9] con la misma base de 2019: incluye cero. 
 2024, cuyas dos únicas limpias también caen en CPC. **No se usará 7.3 como cifra principal.** El análisis principal
 sigue siendo el comprometido (base 2016-2018, sin mínimo), y la sensibilidad a esa regla se publica completa en
 `results/decisive/stratum_rule.csv`. El veredicto de la prueba decisiva no cambia con lo que salga de ella.
+
+## Adenda 7 (2026-12-14, tras la revisión final; escrita antes de regenerar los resultados)
+- **Remuestreo sin converger.** Los intervalos usaban 2,000 remuestras (4,000 en las colas). El revisor mostró que el límite
+  inferior de la prueba decisiva oscila entre -0.4 y +0.6 con 2,000, y que con 100,000 queda en +0.2 (intervalo 0.2 a 13.7).
+  Todos los intervalos pasan a 100,000 remuestras con semilla fija por estimación.
+- **Consecuencia para la regla de la adenda 5:** convergida, la regla se cumple por unos 0.2 puntos; en la corrida
+  comprometida no se cumplía. El artículo da las dos cifras y **no afirma la atribución**: el margen es menor que la
+  diferencia entre dos métodos de intervalo (el básico da -0.4 a 13.1) y el resultado depende de Canadá e Italia.
+- **GPCC Monitoring v2022 sí tiene 2016-2018** (el servidor guarda 1982-2026). Se corrige lo dicho en la adenda 2, se
+  extraen esos años y GPCC entra en el placebo y en la prueba decisiva.
+- La prueba inversa ya se conocía cuando entró en el plan. Se informa así, con su mediana y sus colas.
