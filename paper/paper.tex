@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+
+\title{Do rain days lost at weather stations dry out gridded precipitation?\\ A test on CHIRPS, CPC Unified and GPCC}
+\author{Marcos Elías Gómez Osorio\\
+\small Investigador independiente, Barranquilla, Colombia\\
+\small Ingeniería de Sistemas\\
+\small \texttt{marcoseliasgom@gmail.com} \quad ORCID: \url{https://orcid.org/0009-0004-7032-290X}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A growing share of the stations in the Global Surface Summary of the Day (GSOD) loses 30\,\% or more of its rain days, which appear as zeros or as missing values. This study tests whether the loss reaches gridded products that use station data. It compares 240 stations that were clean in 2019 and affected in 2023 or 2024 with nearby stations that stayed clean, using the satellite-only product CHIRP and the ERA5 reanalysis as references. CHIRPS keeps most affected stations in its blend (132 of 149 in version 3), yet its annual totals at those stations change by $-1.3$\,\% (95\,\% interval $-3.2$ to $+0.8$) in version 3 and $-1.7$\,\% ($-3.7$ to $+0.5$) in version 2. GPCC Monitoring shows no average change either. CPC Unified behaves differently. Its median change is small ($-1.3$\,\%), but it falls more than 20\,\% below its neighbours against both references more often at affected stations than at clean stations of the same country and year (excess 9.5 percentage points, 2.3 to 17.2). The excess before the loss was 2.8 points, and the difference between the two, 6.6 points ($-0.2$ to 13.8), does not quite exclude zero, so the study does not establish that the drops begin with the loss. Where an independent gauge exists, it shows that five of eight severe drops are false and three are real droughts. Users of CPC Unified should check a severe local drought against a satellite product or a gauge before accepting it.
+\end{abstract}
+
+\section{Introduction}
+
+In 2023 the gauge at Sioux Lookout, Canada, recorded 447\,mm of precipitation. The CPC Unified analysis gives 103\,mm for the grid cell that contains it, and CHIRPS gives about 320\,mm (Figure~\ref{fig:examples}a). A user of the first product sees the driest year since 1991; a user of the second sees a dry year.
+
+Sioux Lookout is one of the stations whose rain days do not reach the Global Surface Summary of the Day (GSOD). A previous study compared GSOD with the hourly reports of the same stations and found that the share of tested stations losing 30\,\% or more of their rain days doubled between 2019 and 2024, from 3.2\,\% to 6.4\,\%, and that GHCN-Daily inherits most of the loss \citep{gomez2026gsod}. That study stopped at the station files. Most users of precipitation data do not read station files: they use grids built from them.
+
+The producers of those grids know that station zeros can be false. CHIRPS treats a daily zero from GSOD or from the Global Telecommunication System (GTS) as missing when its satellite estimate for the day exceeds the long-term mean intensity, and rejects a monthly zero when the satellite estimate exceeds 20\,mm \citep{funk2015,chcscreen}. MSWEP V3 gives GSOD the lowest priority among its daily gauges and removes suspicious sequences of zeros \citep{wang2026mswep}. These screens target values, station by station. Searches made for this study found no measurement of how much lost rain passes them, or of how much it changes the grid.
+
+This paper measures both. Its main finding is a contrast: the loss produces no detectable drying in CHIRPS, while CPC Unified collapses at a minority of the affected stations. Whether those collapses start with the loss is a closer question, and the test designed to answer it ends at the edge of significance.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/examples.pdf}
+\caption{Annual precipitation at four stations, 2016--2024: grid cell of CPC Unified (0.5$^\circ$), grid cell of CHIRPS v3 (0.05$^\circ$) and the nearest independent gauge with 330 or more days, scaled to a full year. Grey: years in which the station loses 30\,\% or more of its rain days in GSOD. (a) The gauge shows that the 2023 collapse of CPC is false. (b) CPC falls in 2021, two years before the station is flagged. (c) No credible gauge total exists for Barranquilla. (d) At Barcelona the gauge confirms the drought of 2023, which CPC reproduces.}
+\label{fig:examples}
+\end{figure}
+
+\section{Data}
+
+\paragraph{Station losses.} The trust mask of \citet{gomez2026gsod} gives, for each GSOD station and year, whether 30\,\% or more of the rain days reported in the hourly record have no wet value in GSOD. The missing value can be a zero or an absent record; among the affected station-years analysed here the two are about equally common. The mask covers all stations in 2019, 2023 and 2024, and 18 countries in 2020--2022.
+
+\paragraph{Gridded products.} Four products that use stations are tested: CHIRPS v3 \citep{funk2026} and v2 \citep{funk2015} (monthly, 0.05$^\circ$); CPC Unified, an interpolation of daily gauge reports whose sources include GTS summaries \citep{xie2007,chen2008} (daily, 0.5$^\circ$); and the GPCC Monitoring Product v2022 \citep{becker2013} (monthly, 1$^\circ$, available from 2019 in this version). For CHIRPS the Climate Hazards Center also publishes, for every month, the station values it holds and the list of stations used in the blend.
+
+\paragraph{References.} CHIRP, the satellite-only field from which CHIRPS is built, uses station data only through its fixed climatology, so a station that fails in 2023 cannot change it. ERA5 \citep{hersbach2020} is the second reference; its precipitation is a model forecast, and \citet{funk2026} note that precipitation observations are not directly assimilated in its production. The change of CHIRP relative to ERA5 at affected stations is $-1.3$\,\% ($-4.4$ to $+1.8$), so the references do not drift apart there. Independent gauges within 10\,km come from the previous study.
+
+\section{Method}
+\label{sec:method}
+
+\paragraph{Average change.} For station $i$, product $P$ and reference $R$, with annual totals in millimetres, let
+\begin{equation}
+d_i(y,y_0) = \log\frac{P_{iy}+10}{R_{iy}+10} - \log\frac{P_{iy_0}+10}{R_{iy_0}+10}.
+\label{eq:d}
+\end{equation}
+Dividing by the reference removes most of the real difference between years. The effect is $d_i(y,2019)$ minus its mean over the nearest clean stations: up to five, within 1,000\,km, and more than 100\,km from any station affected in that year. Treated stations are clean in 2019 and affected in $y\in\{2023,2024\}$, at latitudes below 60$^\circ$ (50$^\circ$ for CHIRPS v2). There are 290 such station-years from 240 stations; 50 stations are affected in both years. Intervals are 95\,\% and come from resampling blocks of 5$^\circ$. Results for CHIRPS v2 are relative to CHIRP v2, the others to CHIRP v3. The placebo repeats the estimate between 2016--2018 and 2019, when all treated stations were still clean or untested.
+
+\paragraph{Severe drops.} A drop is severe when the product falls more than 20\,\% below its controls against CHIRP and against ERA5. Every clean station passes through the same estimator, as if it had been affected. The \emph{excess} is the share of severe drops at affected stations minus the share at clean stations of the same country and year. In the main version the baseline is 2016--2018, the product must also fall without reference to the controls, and the excess is computed for the affected year and for 2019, before the loss. Blocks are resampled jointly for affected and clean stations.
+
+\paragraph{What was fixed in advance.} The average change, its placebo and the rule for declaring an effect (interval excludes zero, placebo includes it) were written down before any grid was extracted, apart from a pilot of three stations. The results for 2023 were computed first and suggested a drop of 6\,\% at stations that CHIRPS v3 keeps in its blend; a prediction that 2024 would show the same was recorded before computing it. The definition of severe drops came later, after seeing that their share at affected stations was 14.5\,\% but before seeing it at clean stations, so that analysis is exploratory. An independent recomputation then showed that the affected cells might already have been noisier before the loss, and the comparison with 2019 was designed, with its rule, before obtaining the ERA5 data it needs. The dated plan is in the repository.
+
+\section{Results}
+
+\subsection{The stations stay in CHIRPS}
+
+Of the 149 station-years in which CHIRPS v3 used the station in at least six months of 2019, 132 (89\,\%) still used it in the affected year, against 98\,\% at clean stations; in version 2 the figures are 107 of 113 (95\,\%) and 99\,\%. The screens act on part of the year: affected stations go from 11.5 to 9.9 months of use in version 3, and clean ones from 11.6 to 11.4. The remaining values are often low. Among affected stations with ten or more months of data, the median GSOD total held by CHIRPS in 2023 is 54\,\% of its 2019 value (35 stations), against 91\,\% at the clean controls. Other feeds kept more of the rain: in the GTS daily feed the ratio is 81\,\% in 2023 and 102\,\% in 2024. CHIRPS does not publish which feed it used for each station.
+
+\subsection{No average drying in CHIRPS or GPCC}
+
+Table~\ref{tab:mean} and Figure~\ref{fig:effects}a give the average changes. For both versions of CHIRPS and for GPCC every interval includes zero. The data are compatible with a drying of CHIRPS v3 of at most 3.2\,\% against CHIRP and 5.7\,\% against ERA5. The rings around the station agree with the cell: at 10--25\,km the change in version 3 is $-1.2$\,\% ($-3.1$ to $+0.6$). The prediction for 2024 failed. At the 76 station-years that CHIRPS v3 kept in its blend, the change in 2024 is $+1.0$\,\% ($-2.6$ to $+4.7$), and the drop of 2023 is not interpreted further.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Average change at affected stations relative to clean neighbours, 2019 to 2023 or 2024, in percent with 95\,\% intervals. Against ERA5 the same station-years are used. $n$: station-years. GPCC Monitoring v2022 starts in 2019 and has no placebo. Source: \texttt{results/paper\_numbers.json}.}
+\label{tab:mean}
+\begin{tabular}{lrrrrr}
+\toprule
+Product & $n$ & Against CHIRP & Against ERA5 & Median & Placebo (CHIRP) \\
+\midrule
+CHIRPS v3 & 282 & $-1.3$ ($-3.2$, $+0.8$) & $-2.7$ ($-5.7$, $+0.2$) & $-0.6$ & $+0.4$ ($-1.4$, $+2.1$) \\
+CHIRPS v2 & 241 & $-1.7$ ($-3.7$, $+0.5$) & $-1.9$ ($-5.1$, $+1.3$) & $-2.2$ & $+0.3$ ($-1.4$, $+2.1$) \\
+GPCC Monitoring & 287 & $+1.0$ ($-2.3$, $+4.3$) & $-0.4$ ($-3.7$, $+3.0$) & $+1.4$ & n/a \\
+CPC Unified & 275 & $-5.5$ ($-10.3$, $-0.7$) & $-7.4$ ($-11.6$, $-3.1$) & $-1.3$ & $-0.1$ ($-3.1$, $+3.0$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{CPC Unified collapses at a minority of stations}
+
+CPC Unified meets the rule fixed in advance, but its average misdescribes it. The median change is $-1.3$\,\%, only 52\,\% of the changes are negative, and without the ten largest drops the mean falls to $-1.4$\,\%. The interval against CHIRP also includes zero when corrected for four products (98.75\,\% interval $-11.6$ to $+0.5$\,\%); against ERA5 it does not ($-12.7$ to $-2.0$\,\%). Including stations poleward of 60$^\circ$, which lie outside the planned domain, the change against ERA5 is $-1.8$\,\% ($-8.4$ to $+5.8$).
+
+What distinguishes the affected stations is the tail. Against the 2019 baseline, 40 of 275 affected station-years (14.5\,\%, 36 stations in 15 countries) have a severe drop, against 4.6\,\% of 6,385 clean ones worldwide. Rises of the same size do not differ (6.2\,\% and 4.8\,\%). Part of that contrast is geography, because affected stations are more common in countries where CPC is less reliable everywhere. Within the same country and year the excess is 4.9 points ($-1.8$ to 13.0) with the 2019 baseline and 9.5 points (2.3 to 17.2) with the 2016--2018 baseline (Table~\ref{tab:tail}). CHIRPS shows no excess in either version (Figure~\ref{fig:effects}b).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/effects.pdf}
+\caption{(a) Average change at affected stations relative to clean neighbours, against CHIRP and against ERA5 for the same station-years. (b) Excess of severe drops at affected stations over clean stations of the same country and year, with the 2016--2018 baseline: in 2019, before the loss; in the affected year; and the difference. Bars are 95\,\% intervals from resampling 5$^\circ$ blocks. Data: \texttt{results/paper\_numbers.json}, \texttt{results/decisive/tests.csv}.}
+\label{fig:effects}
+\end{figure}
+
+\subsection{Do the drops begin with the loss?}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Excess of severe CPC drops at affected stations over clean stations of the same country and year, in percentage points with 95\,\% intervals, 2016--2018 baseline. The first row is the committed analysis. The others are sensitivity checks. Sources: \texttt{results/decisive/tests.csv}, \texttt{results/decisive/stratum\_rule.csv}.}
+\label{tab:tail}
+\begin{tabular}{lrrrr}
+\toprule
+Sample & $n$ & 2019, before the loss & Affected year & Difference \\
+\midrule
+All & 250 & 2.8 ($-0.7$, 6.9) & 9.5 (2.3, 17.2) & 6.6 ($-0.2$, 13.8) \\
+\midrule
+Lost days mostly zeros & 133 & 2.9 ($-2.2$, 9.0) & 12.1 (1.9, 23.1) & 9.2 ($-1.4$, 19.0) \\
+Lost days mostly missing & 117 & 2.7 ($-2.4$, 8.0) & 6.5 ($-1.4$, 14.5) & 3.8 ($-3.5$, 11.6) \\
+Without Canada and Italy & 214 & 1.4 ($-1.9$, 5.2) & 4.8 ($-2.1$, 11.6) & 3.4 ($-3.0$, 8.9) \\
+Three or more clean stations & 236 & 4.3 (1.0, 7.9) & 11.5 (5.2, 18.6) & 7.2 (1.7, 14.3) \\
+Ten or more clean stations & 181 & 2.9 ($-0.4$, 7.2) & 12.3 (5.4, 20.3) & 9.4 (2.3, 17.8) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rule was that the drops would be attributed to the loss only if the excess in the affected year, minus the excess in 2019, excluded zero. The difference is 6.6 points ($-0.2$ to 13.8), which does not meet the rule. The result is at the edge: another random draw of the same bootstrap puts the lower limit at $+0.1$, and requiring three or more clean stations per country and year gives 1.7 to 14.3. That requirement was not part of the rule, and it was examined after the result was known. It also matters which countries are included, since without Canada and Italy the excess itself includes zero.
+
+A test in the opposite direction points to the loss. At 117 station-years affected in 2019 and clean in 2023 or 2024, CPC rises by 15.0\,\% (5.7 to 26.0) against CHIRP and 13.9\,\% (4.6 to 25.7) against ERA5, relative to clean stations of the same country. This test was proposed during the recomputation, not in the original plan. Other observations point away from a one-to-one link. At Carriel Sur, Chile, CPC falls from 641\,mm in 2020 to 167\,mm in 2021 while the gauge shows 559\,mm, and GSOD is not flagged until 2023 (Figure~\ref{fig:examples}b). In addition, 295 severe drops occur at clean station-years.
+
+\subsection{What the gauges say, and what a drought monitor would see}
+
+Eight of the 40 severe drops have an independent gauge with nearly complete years. At five (Sioux Lookout 2023; Prince George, Canada, and Carriel Sur in both years) CPC fell far more than the gauge. At the other three (Barcelona, Worthington in Minnesota, and Malmen in Sweden, all 2023) CPC agrees with the gauge within 5\,\%, so the drop is not an error of CPC. At Malmen the gauge did not fall at all, and the apparent drop comes from the controls and references. A severe drop as defined here is therefore a signal to check and not proof of an error.
+
+Ranking each annual total within the 1991--2020 series of the same cell, CPC places 20.4\,\% of affected station-years at or below the 10th percentile, the threshold of severe drought (D2) in the U.S. Drought Monitor, against 6.2\,\% of clean ones. Within the same country and year the excess is 9.7 points (3.3 to 16.3). Not all of this is false, because droughts are included. If the CPC total is replaced by the value implied by the neighbours, 15 of the 275 affected station-years leave that category against both references and 5 enter it; within countries neither share differs from that of clean stations.
+
+\section{Discussion}
+
+\paragraph{Why the products differ.} The construction of CHIRPS offers an explanation. It interpolates from the five nearest stations, holds several feeds for many of them, and keeps a share of the satellite estimate even where a station lies in the cell: \citet{funk2026} give a station weight of 0.8 at zero distance. A false zero must pass the screen, outweigh its neighbours and then be averaged with the satellite. CPC Unified interpolates gauges only, so in a sparse network one failing station can decide the value of a cell. This explanation agrees with the results and was not tested. CPC does not publish the stations it uses in each cell, so it cannot be verified from outside that a failing station entered the analysis.
+
+\paragraph{What users can do.} For users of CHIRPS, the losses in GSOD give no reason to distrust annual totals at the affected stations on average, within the bounds of Table~\ref{tab:mean}. Users of CPC Unified who see a severe local drought outside dense networks should compare it with a satellite product or a gauge before acting on it. A drop in CPC that CHIRP and ERA5 do not show is easy to detect with the released code. The mask helps to choose where to look, but it does not list all the failures of CPC.
+
+\paragraph{Limits.} The mask covers all stations only in 2019, 2023 and 2024, and the two later years share a baseline and 50 stations, so they are not independent replications. Annual totals can hide errors that cancel or that fall in a short season. The references have their own errors, which the controls remove only in part. Countries with few clean stations weigh on the comparison within countries, as Table~\ref{tab:tail} shows. CHIRPS stations were matched by coordinates within 3\,km, so a neighbouring station can be taken for the affected one. The GPCC product was tested without a placebo, and at 1$^\circ$ a cell averages several gauges. CPC changed its station network over 1991--2020, which affects the percentiles of affected and clean stations alike. Finally, CHIRP v3 files for October and November 2024 are published without georeference. A first extraction read the wrong cells in those months; it was discarded, and all 432 monthly files were then checked against a second product.
+
+\section{Conclusion}
+
+Rain lost at weather stations does not dry CHIRPS by more than a few percent on average at the places where it happens, although most of those stations remain in the blend. In CPC Unified severe drops are more frequent at the affected stations, some are shown by gauges to be false, and the evidence that they begin with the loss is suggestive and short of the standard set in advance. Two things would settle it: the list of stations that CPC uses each day, and a mask for 2020--2022 that covers every country.
+
+\section*{Data and code availability}
+The plan with its dated amendments, the code, every results table and the processed samples are in the repository of this article. The mask is at \url{https://doi.org/10.5281/zenodo.25078665}. CHIRPS and CHIRP are distributed by the Climate Hazards Center, CPC Unified by NOAA PSL, GPCC by Deutscher Wetterdienst, and ERA5 was read from the public copy of NSF NCAR.
+
+\section*{Acknowledgments}
+Experiments in this work were run and tracked with OpenResearch~\citep{openresearch}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
