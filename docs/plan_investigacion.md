@@ -139,3 +139,13 @@ ambas.
 - Prueba inversa: las afectadas en 2019 y limpias después deben **subir** frente a controles del mismo país. La
   auditoría ya la calculó con otro código (log +0.151 [+0.064, +0.245]), así que aquí es solo una réplica.
 - Todo se separa en ceros y faltantes (`lost_mostly`).
+
+**Resultado de la prueba decisiva (adenda 5), CPC Unified, dentro del mismo país y año (n = 250).**
+- Caídas graves en el año afectado: exceso +9.5 puntos [2.3, 17.2]. Placebo en 2019: +2.8 [-0.7, 6.9].
+- **Exceso menos placebo: +6.6 puntos [-0.2, 13.8]. Incluye cero.** Según la regla, no se atribuyen las caídas al inicio
+  de la pérdida. Se dice que CPC falla más a menudo donde GSOD pierde lluvia.
+- Al alza: -0.9 puntos [-5.6, 3.3].
+- Sin Canadá ni Italia el exceso del año afectado es +4.8 [-2.1, 11.6]: el resultado depende de esos dos países.
+- Prueba inversa (n = 117): CPC sube al recuperarse la estación, log +0.140 [0.056, 0.231] frente a CHIRP y +0.130 [0.045,
+  0.229] frente a ERA5. Apoya la atribución, pero ya se conocía y no estaba en el plan inicial.
+- CHIRPS: exceso de caídas graves -0.2 puntos [-2.6, 1.8] en v3 y +1.0 [-1.5, 3.3] en v2. Es la cota del artículo.
