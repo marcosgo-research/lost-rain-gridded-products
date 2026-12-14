@@ -68,3 +68,22 @@ no replicado y el hallazgo de 2023 se presenta como exploratorio. El resultado p
 de todas las tratadas en 2023 y 2024.
 
 **Exploratorio (no previsto):** la fracción de celdas con caída mayor del 20 % frente a sus controles.
+
+## Adenda 2 (2026-12-14, con 2024 calculado)
+**Error corregido.** Los archivos mensuales de CHIRP v3 de octubre y noviembre de 2024 están publicados sin
+georreferencia. La primera extracción leyó celdas equivocadas en esos dos meses (vacías en el norte, valores falsos en
+el sur). Ese cálculo se descartó. El extractor ahora comprueba la rejilla de cada archivo, y los 432 archivos se
+contrastaron con su producto hermano (correlación mínima 0.875).
+
+**Predicciones de la adenda 1, en v3:**
+- P1 **falla**: en 2024 las estaciones que siguen en la mezcla dan log +0.010 [-0.026, +0.046] (n = 76). El -6 % de
+  2023 no se replica y queda como exploratorio.
+- P2 se cumple: -0.025 [-0.059, +0.013] en las que CHIRPS no usa (n = 72).
+- P3 se cumple.
+
+**Resultado principal, 2023 y 2024 juntos:** CHIRPS v3 -1.3 % [-3.2, +0.8], CHIRPS v2 -1.7 % [-3.7, +0.5], GPCC +1.0 %
+[-2.3, +4.1]: sin efecto medio detectable. CPC Unified -5.5 % [-10.0, -1.1] con placebo -0.1 % [-3.1, +2.9]: cumple la
+regla. Son cuatro productos y la regla no preveía corrección por comparaciones múltiples: se informa también.
+
+**Consecuencia, según la regla fijada:** CHIRPS se informa como cota y el foco pasa a CPC Unified.
+GPCC no tiene placebo con los datos descargados (su serie Monitoring v2022 empieza en 2019).

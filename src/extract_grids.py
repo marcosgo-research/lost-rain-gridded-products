@@ -13,6 +13,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
 from rasterio.io import MemoryFile
+from rasterio.transform import from_origin
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'processed', 'grid_samples')
@@ -23,6 +24,8 @@ URL = {
     'chirps2': U + 'CHIRPS/v2.0/global_monthly/tifs/chirps-v2.0.{y}.{m:02d}.tif.gz',
     'chirp2': U + 'CHIRP/v2.0/monthly/CHIRP.{y}.{m:02d}.tif',
 }
+# Top latitude of each product; all are 0.05 degree, 7200 columns from 180W.
+TOP = {'chirps3': 60, 'chirp3': 60, 'chirps2': 50, 'chirp2': 50}
 EDGES = [0, 10, 25, 50, 100, 150]  # km
 
 
@@ -79,6 +82,15 @@ def job(p, y, m):
         return f, 'cached'
     with MemoryFile(fetch(URL[p].format(y=y, m=m))) as mf, mf.open() as ds:
         a, tr = ds.read(1).astype('f4'), ds.transform
+    top = TOP[p]
+    assert a.shape == (top * 40, 7200), (p, y, m, a.shape)
+    step = 0.05000000074505806   # the step stored in every georeferenced file; decides cell-edge stations
+    want = from_origin(-180, top, step, step)
+    if tr.is_identity:          # CHIRP v3 2024-10 and 2024-11 are published without georeference
+        print('no georeference, grid assumed:', p, y, m, flush=True)
+    else:
+        assert tr.almost_equals(want, 1e-12), (p, y, m, tr)
+    tr = want
     a[a < -90] = np.nan
     o = sample(a, tr, stations())
     np.save(f + '.tmp.npy', o)
