@@ -1,0 +1,6 @@
+v2 affected=yes in-domain n 160 in_db 130 used>=1 76 used>=6 67 used>=10 47
+v2 affected=no in-domain n 3807 in_db 3423 used>=1 2158 used>=6 2141 used>=10 2008
+v3 affected=yes in-domain n 228 in_db 203 used>=1 124 used>=6 114 used>=10 83
+v3 affected=no in-domain n 4445 in_db 4074 used>=1 2628 used>=6 2610 used>=10 2371
+flagged with 10+ months in both GSOD and GTS feeds: 38
+  GTS sum <= 1.25 x GSOD sum: 29  GTS sum > 2 x GSOD sum: 7

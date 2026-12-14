@@ -1,0 +1,22 @@
+mask tested rows 10262
+missing chirps\v3used_2023.03.csv
+v2 2019 affected=yes: n=167 in_db=111 gsod_src=88 gts_src=46 used>=1mo=49 used>=10mo=29 mean_used_months=2.71
+v2 2019 affected=no: n=5066 in_db=4313 gsod_src=3680 gts_src=2221 used>=1mo=2260 used>=10mo=2024 mean_used_months=4.95
+v2 2023 affected=yes: n=268 in_db=219 gsod_src=174 gts_src=179 used>=1mo=76 used>=10mo=47 mean_used_months=2.76
+v2 2023 affected=no: n=4761 in_db=4226 gsod_src=3401 gts_src=3678 used>=1mo=2158 used>=10mo=2008 mean_used_months=5.15
+v3 2019 affected=yes: n=167 in_db=129 gsod_src=88 gts_src=71 used>=1mo=75 used>=10mo=57 mean_used_months=4.72
+v3 2019 affected=no: n=5066 in_db=4478 gsod_src=3680 gts_src=2722 used>=1mo=2778 used>=10mo=2626 mean_used_months=6.28
+v3 2023 affected=yes: n=268 in_db=233 gsod_src=174 gts_src=179 used>=1mo=124 used>=10mo=83 mean_used_months=4.38
+v3 2023 affected=no: n=4761 in_db=4312 gsod_src=3401 gts_src=3678 used>=1mo=2628 used>=10mo=2371 mean_used_months=5.83
+Barranquilla v2 2019 used_months 12 {'GSOD': (12, 532.6), 'GTS': (12, 574.9), 'GHCN-v2': (11, 530.1)} gsod_mm 522.7 mask no 0.1695
+Barranquilla v2 2023 used_months 5 {'GTS': (5, 18.2), 'GSOD': (4, 17.0)} gsod_mm 17.0 mask yes 1.0
+Barranquilla v3 2019 used_months 12 {'GSOD': (12, 532.6), 'ghcnmv2': (11, 530.1), 'GHCN-v4': (12, 627.0), 'MCDW': (10, 618.0), 'gts_daily': (12, 566.4)} gsod_mm 522.7 mask no 0.1695
+Barranquilla v3 2023 used_months 6 {'gts_daily': (4, 18.2), 'GSOD': (3, 17.0), 'GHCN-v4': (2, 17.0), 'MCDW': (4, 0.0)} gsod_mm 17.0 mask yes 1.0
+Samos v2 2019 used_months 11 {'GHCN-daily': (11, 649.5), 'GSOD': (12, 653.3), 'GTS': (12, 667.6)} gsod_mm 652.8 mask no 0.0741
+Samos v2 2023 used_months 7 {'GHCN-daily': (9, 52.9), 'GSOD': (9, 48.0), 'GTS': (7, 0.0)} gsod_mm 48.0 mask yes 0.9808
+Samos v3 2019 used_months 12 {'ghcnd': (11, 649.5), 'GSOD': (12, 653.3), 'GHCN-v4': (12, 660.0), 'gts_daily': (12, 670.7), 'MCDW': (11, 603.0)} gsod_mm 652.8 mask no 0.0741
+Samos v3 2023 used_months 5 {'GHCN-v4': (9, 48.0), 'ghcnd': (9, 52.9), 'GSOD': (9, 48.0), 'gts_daily': (7, 0.0), 'MCDW': (2, 0.0)} gsod_mm 48.0 mask yes 0.9808
+Orland v2 2019 used_months 0 {'GHCN-daily': (11, 955.6), 'GSOD': (12, 1032.0), 'GHCN-v2': (10, 862.0)} gsod_mm 1014.7 mask no 0.0476
+Orland v2 2023 used_months 0 {'GTS': (12, 998.0), 'GHCN-v2': (6, 315.3), 'GSOD': (2, 80.5), 'GHCN-daily': (1, 57.5)} gsod_mm 196.6 mask yes 0.7095
+Orland v3 2019 used_months 0 {'ghcnd': (11, 955.6), 'GSOD': (12, 1032.0), 'ghcnmv2': (10, 862.0), 'GHCN-v4': (12, 1038.7), 'MCDW': (12, 1027.0)} gsod_mm 1014.7 mask no 0.0476
+Orland v3 2023 used_months 0 {'gts_daily': (11, 903.3), 'GHCN-v4': (5, 220.3), 'ghcnmv2': (5, 220.3), 'MCDW': (5, 376.0), 'GSOD': (2, 80.5), 'ghcnd': (1, 57.5)} gsod_mm 196.6 mask yes 0.7095
