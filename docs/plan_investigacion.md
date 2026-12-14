@@ -105,3 +105,12 @@ CHIRP/ERA5 incluye cero. Los pluviómetros no deciden la media (34 casos), pero 
   puntos [4.9, 15.5], y se repite en 2023 y en 2024. Al alza no hay diferencia (1.4 puntos [-1.5, +4.5]).
 - T2 es solo parcial: 7 de 22 (32 %) si el GTS perdió la lluvia y 14 de 90 (16 %) si no, con muy pocos casos. En las
   limpias según GSOD la relación es clara (40 de 176, 23 %, frente a 126 de 3,247, 4 %).
+
+## Adenda 4 (2026-12-14, paso de sequía, fijado antes de calcularlo)
+- Categoría: percentil del total anual de CPC dentro de su propia serie 1991-2020 (25 años válidos o más), con los
+  umbrales del U.S. Drought Monitor: <= 20 % (D1), <= 10 % (D2), <= 5 % (D3).
+- S1. Fracción en D2 o peor y en D3 o peor, afectadas frente a limpias, con la misma diferencia por bloques.
+- S2. Contrafactual en las afectadas: el total de CPC se divide por exp(efecto frente a controles), con CHIRP v3 y con
+  ERA5 por separado, y se cuenta cuántas cambian de categoría en cada sentido. Las mismas cuentas en las limpias dan el
+  ruido del método.
+- Límite: la serie de CPC cambia de red de estaciones (versión retrospectiva hasta 2005, tiempo real desde 2006).
