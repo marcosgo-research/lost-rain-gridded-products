@@ -55,7 +55,7 @@ print(fs.save(fig, os.path.join(HERE, 'examples')))
 n = json.load(open(os.path.join(ROOT, 'results', 'paper_numbers.json')))
 t = pd.read_csv(os.path.join(ROOT, 'results', 'decisive', 'tests.csv'))
 fig, (a, b) = fs.figure_grid(1, 2, width=WIDTH, ratio=0.42)
-prod = ['CPC Unified', 'CHIRPS v3', 'CHIRPS v2', 'GPCC Monitoring']
+prod = ['CHIRPS v3', 'CHIRPS v2', 'GPCC Monitoring', 'CPC Unified']
 for k, p in enumerate(prod):
     for off, key, sub, col, mk, lab in ((-.16, 'mean_', 'ci95', C['blue'], 'o', 'against CHIRP'),
                                         (.16, 'era5_', 'same_station_years', C['orange'], 's', 'against ERA5')):
@@ -63,12 +63,12 @@ for k, p in enumerate(prod):
         m, lo, hi = (100 * np.expm1(v) for v in (m, lo, hi))
         a.errorbar(m, k + off, xerr=[[m - lo], [hi - m]], fmt=mk, color=col, ms=4, capsize=2, label=lab if k == 0 else None)
 a.axvline(0, color='0.4', lw=.8)
-a.set_yticks(range(4), ['CPC Unified', 'CHIRPS v3', 'CHIRPS v2', 'GPCC'])
+a.set_yticks(range(4), ['CHIRPS v3', 'CHIRPS v2', 'GPCC', 'CPC Unified'])
 a.invert_yaxis()
 a.set_xlabel('Average change at affected stations (%)')
-a.legend(loc='lower left')
+a.legend(loc='upper left')
 t = t[t['sample'] == 'all'].set_index(['product', 'measure'])
-for k, p in enumerate(prod[:3]):
+for k, p in enumerate(prod):
     for off, me, col, mk, lab in ((-.22, 'pl_drop', '0.55', 'D', '2019, before the loss'),
                                   (0, 'yr_drop', C['red'], 'o', 'affected year'),
                                   (.22, 'net_drop', 'black', '^', 'difference')):
@@ -76,9 +76,29 @@ for k, p in enumerate(prod[:3]):
         b.errorbar(r.estimate, k + off, xerr=[[r.estimate - r.lo], [r.hi - r.estimate]], fmt=mk, color=col, ms=4, capsize=2,
                    label=lab if k == 0 else None)
 b.axvline(0, color='0.4', lw=.8)
-b.set_yticks(range(3), ['CPC Unified', 'CHIRPS v3', 'CHIRPS v2'])
+b.set_yticks(range(4), ['CHIRPS v3', 'CHIRPS v2', 'GPCC', 'CPC Unified'])
 b.invert_yaxis()
-b.set_xlabel('Excess of severe drops over clean stations (points)')
-b.legend(loc='lower right')
+b.set_xlabel('Excess of severe drops (percentage points)')
+b.legend(loc='upper right')
 fs.panel_labels([a, b])
 print(fs.save(fig, os.path.join(HERE, 'effects')))
+
+# Figure 3: where
+t = pd.read_csv(os.path.join(ROOT, 'results', 'grid', 'tail_pairs.csv'), dtype={'station': str}, keep_default_na=False)
+t = t[t['product'] == 'CPC Unified'].merge(st[['station', 'lat', 'lon']], on='station')
+d = t.groupby('station').agg(affected=('affected', 'max'), drop=('drop', 'max'), lat=('lat', 'first'), lon=('lon', 'first')).reset_index()
+both = t[t.affected == 1].groupby('station')['drop'].max()          # severe in a year in which it is affected
+fig, ax = fs.figure(width=WIDTH, ratio=0.43)
+c = d[d.affected == 0]
+ax.scatter(c.lon, c.lat, s=1.2, color='0.82', lw=0, label='clean station', rasterized=False)
+k = d[d.affected == 1]
+sev = k.station.map(both) == 1
+ax.scatter(k.lon[~sev], k.lat[~sev], s=11, facecolors='none', edgecolors=C['blue'], lw=.8, label='affected, no severe drop')
+ax.scatter(k.lon[sev], k.lat[sev], s=20, marker='v', color=C['red'], lw=0, label='affected, severe drop in CPC Unified')
+ax.set_xlim(-180, 180)
+ax.set_ylim(-60, 62)
+ax.set_aspect('equal')
+ax.set_xlabel('Longitude (degrees)')
+ax.set_ylabel('Latitude (degrees)')
+fig.legend(*ax.get_legend_handles_labels(), loc='outside upper center', ncol=3, markerscale=1.4)
+print(fs.save(fig, os.path.join(HERE, 'map')))

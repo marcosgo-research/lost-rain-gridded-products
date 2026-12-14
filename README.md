@@ -5,7 +5,8 @@
 Draft paper: [`paper/paper.pdf`](paper/paper.pdf). Plan with dated amendments (Spanish): [`docs/plan_investigacion.md`](docs/plan_investigacion.md).
 
 CHIRPS and GPCC show no detectable average drying at GSOD stations that lose rain days. CPC Unified has severe drops
-more often at those stations, but the test that they begin with the loss is borderline and is not claimed.
+more often at those stations. The test that they begin with the loss is borderline (6.6 points, 95 % interval 0.1 to
+13.7), so that link is not claimed.
 
 ## Rebuild the results (no download, a few minutes)
 Requires [uv](https://docs.astral.sh/uv/). From the repository root, in this order:
@@ -36,3 +37,9 @@ stopped answering once during a run with 5.
 | `data/processed/` | Mask, stations, sampled grids (cell and ring means), CHIRPS station inputs, gauges |
 | `results/` | Every table; `results/interim_2023/` is the result seen before 2024 was computed |
 | `pilot/` | Feasibility check made before the plan |
+
+## Licences and data sources
+Intended licences, to be added as files on publication: MIT for the code, CC BY 4.0 for text, figures and result tables.
+Sources: CHIRPS and CHIRP (Climate Hazards Center, UC Santa Barbara), CPC Unified (NOAA PSL), GPCC Monitoring Product
+v2022 (Deutscher Wetterdienst), ERA5 (public NSF NCAR copy). Contains modified Copernicus Climate Change Service
+information (2026); neither the European Commission nor ECMWF is responsible for any use of it.

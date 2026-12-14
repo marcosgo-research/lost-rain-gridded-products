@@ -167,3 +167,8 @@ sigue siendo el comprometido (base 2016-2018, sin mínimo), y la sensibilidad a 
 - **GPCC Monitoring v2022 sí tiene 2016-2018** (el servidor guarda 1982-2026). Se corrige lo dicho en la adenda 2, se
   extraen esos años y GPCC entra en el placebo y en la prueba decisiva.
 - La prueba inversa ya se conocía cuando entró en el plan. Se informa así, con su mediana y sus colas.
+
+**Resultado tras la adenda 7** (100,000 remuestras): prueba decisiva +6.6 puntos [0.1, 13.7]; intervalo básico [-0.4, 13.2].
+Placebo de GPCC -1.2 % [-3.5, +1.1]. En las estaciones que se recuperan, el exceso de caídas graves pasa de 12.7 puntos
+[4.4, 21.2] en 2019 a 1.6 [-3.0, 6.3]. Documentación de CPC leída: filtra ceros del GTS con su propio índice (Chen y Xie,
+2008), dato que faltaba en el borrador.
