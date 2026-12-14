@@ -1,7 +1,7 @@
 """Sample monthly CHIRPS/CHIRP v2 and v3 grids at every tested mask station and in distance rings.
 
 Each grid is downloaded to memory, sampled and discarded. Resumable: one .npy per product-month.
-Usage: extract_grids.py [year,year,...]   (default 2016-2024)
+Usage: extract_grids.py [year,year,...] [workers]   (default 2016-2024, 2 workers; 1 worker pauses between files)
 """
 import csv
 import gzip
@@ -90,8 +90,14 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     yrs = [int(v) for v in sys.argv[1].split(',')] if len(sys.argv) > 1 else range(2016, 2025)
     jobs = [(p, y, m) for y in yrs for m in range(1, 13) for p in URL]
+    nw = int(sys.argv[2]) if len(sys.argv) > 2 else 2
     bad = 0
-    with ProcessPoolExecutor(5) as ex:
+    if nw == 1:
+        for j in jobs:
+            print(*job(*j), flush=True)
+            time.sleep(5)
+        sys.exit(0)
+    with ProcessPoolExecutor(nw) as ex:
         fu = {ex.submit(job, *j): j for j in jobs}
         for k, q in enumerate(as_completed(fu), 1):
             try:

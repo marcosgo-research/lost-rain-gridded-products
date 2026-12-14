@@ -26,8 +26,15 @@ share = mask.pivot(index='station', columns='year', values='share_lost').reindex
 
 def annual(prod):
     """station x year x ring annual totals; NaN unless all 12 months are valid."""
-    return np.stack([np.sum([np.load(os.path.join(P, 'grid_samples', f'{prod}_{y}{m:02d}.npy'))
-                             for m in range(1, 13)], axis=0) for y in YEARS], 1)
+    out = []
+    for y in YEARS:
+        fs = [os.path.join(P, 'grid_samples', f'{prod}_{y}{m:02d}.npy') for m in range(1, 13)]
+        if all(map(os.path.exists, fs)):
+            out.append(np.sum([np.load(f) for f in fs], axis=0))
+        else:
+            print('INCOMPLETE, year left out:', prod, y)
+            out.append(np.full((len(st), len(RINGS)), np.nan))
+    return np.stack(out, 1)
 
 
 def gauge_annual(key):
