@@ -8,7 +8,7 @@ Submit at https://eartharxiv.org/repository/submit/start/ (log in first). One PD
 - **Subject areas:** Meteorology; Climate; Hydrology (the same paths as in the previous submission)
 - **Licence:** CC BY 4.0
 - **File:** `paper/paper.pdf`. Every page carries "Non-peer-reviewed preprint submitted to EarthArXiv"
-- **Link to external material:** the Zenodo DOI, once it exists
+- **Link to external material:** https://doi.org/10.5281/zenodo.25220557 (data, code and paper) and https://github.com/marcosgo-research/lost-rain-gridded-products
 - **Competing interests:** none. **Funding:** none
 - **Abstract:**
 
