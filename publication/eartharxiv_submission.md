@@ -1,11 +1,15 @@
 # EarthArXiv submission
 
-Submit at https://eartharxiv.org/repository/submit/start/ (log in first). One PDF only.
+Submit at https://eartharxiv.org/repository/submit/start/ (log in first). One PDF only. EarthArXiv runs on the CDL Janeway platform, not on OSF, so the OSF token cannot submit to it: the author submits through the web form.
 
 - **Title:** Do rain days lost at weather stations dry out gridded precipitation? A test on CHIRPS, GPCC and CPC Unified
 - **Author:** Marcos Elías Gómez Osorio. Affiliation in the form: "Student, Investigador independiente". ORCID: https://orcid.org/0009-0004-7032-290X. Corresponding author, with the e-mail of the paper
 - **Keywords:** precipitation, gridded precipitation, CHIRPS, CPC Unified, GPCC, GSOD, rain gauges, false zeros, drought monitoring, data quality
-- **Subject areas:** Meteorology; Climate; Hydrology (the same paths as in the previous submission)
+- **Subject areas:**
+  - Physical Sciences and Mathematics › Oceanography and Atmospheric Sciences and Meteorology › Meteorology
+  - Physical Sciences and Mathematics › Oceanography and Atmospheric Sciences and Meteorology › Climate
+  - Physical Sciences and Mathematics › Earth Sciences › Hydrology
+- **Peer review status:** non-peer-reviewed preprint, not submitted to a journal; tick the box that confirms the statement on every page
 - **Licence:** CC BY 4.0
 - **File:** `paper/paper.pdf`. Every page carries "Non-peer-reviewed preprint submitted to EarthArXiv"
 - **Link to external material:** https://doi.org/10.5281/zenodo.25220557 (data, code and paper) and https://github.com/marcosgo-research/lost-rain-gridded-products
