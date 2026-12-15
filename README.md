@@ -2,7 +2,9 @@
 
 **Autor:** Marcos Elías Gómez Osorio (investigador independiente, Barranquilla, Colombia; Ingeniería de Sistemas)
 
-Draft paper: [`paper/paper.pdf`](paper/paper.pdf). Plan with dated amendments (Spanish): [`docs/plan_investigacion.md`](docs/plan_investigacion.md).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25220557.svg)](https://doi.org/10.5281/zenodo.25220557)
+
+Paper (preprint): [`paper/paper.pdf`](paper/paper.pdf). Plan with dated amendments (Spanish): [`docs/plan_investigacion.md`](docs/plan_investigacion.md).
 
 CHIRPS and GPCC show no detectable average drying at GSOD stations that lose rain days (CHIRPS uses about half of them). CPC Unified has severe drops
 more often at those stations. The test that they begin with the loss is borderline (6.6 points, 95 % interval 0.1 to
@@ -48,3 +50,9 @@ Sources: CHIRPS and CHIRP (Climate Hazards Center, UC Santa Barbara), CPC Unifie
 v2022 (Deutscher Wetterdienst), ERA5 (public NSF NCAR copy), and gauges from ECA&D (Klein Tank et al., 2002, doi:10.1002/joc.773), Environment and
 Climate Change Canada, Dirección Meteorológica de Chile, SMN Mexico and GHCN-Daily. Contains modified Copernicus Climate Change Service
 information (2026); neither the European Commission nor ECMWF is responsible for any use of it.
+
+## How to cite
+Gómez Osorio, M. E. (2026). *Do rain days lost at weather stations dry out gridded precipitation? A test on CHIRPS, GPCC and
+CPC Unified* (v1.0) [Data, code and preprint]. Zenodo. https://doi.org/10.5281/zenodo.25220557
+
+Machine-readable metadata: [`CITATION.cff`](CITATION.cff).

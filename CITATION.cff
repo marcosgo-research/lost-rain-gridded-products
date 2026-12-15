@@ -10,6 +10,7 @@ authors:
 version: v1.0
 date-released: 2026-12-14
 license: MIT
+doi: 10.5281/zenodo.25220557
 repository-code: https://github.com/marcosgo-research/lost-rain-gridded-products
 keywords:
   - "precipitation"
