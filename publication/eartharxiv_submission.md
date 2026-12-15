@@ -1,5 +1,7 @@
 # EarthArXiv submission
 
+> Status 2026-12-15: submitted (EarthArXiv submission #16703, status: under consideration), with the fields below, `paper/paper.pdf` and the Zenodo DOI as supplementary link. Next: after moderation, add the EarthArXiv DOI (`10.31223/X5....`) on Zenodo as *Is supplement to*, in the README and in `CITATION.cff`.
+
 Submit at https://eartharxiv.org/repository/submit/start/ (log in first). One PDF only. EarthArXiv runs on the CDL Janeway platform, not on OSF, so the OSF token cannot submit to it: the author submits through the web form.
 
 - **Title:** Do rain days lost at weather stations dry out gridded precipitation? A test on CHIRPS, GPCC and CPC Unified
